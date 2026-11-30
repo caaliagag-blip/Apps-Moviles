@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.alertatemprana.data.local.AppDatabase
 import com.example.alertatemprana.data.local.EstadoDataStore
 import com.example.alertatemprana.data.local.MedicionEntity
+import com.example.alertatemprana.data.remote.RetrofitClimaClient
 import com.example.alertatemprana.data.repository.GalponRepository
 import com.example.alertatemprana.domain.usecases.ValidateFormUseCase
 import com.example.alertatemprana.model.MedicionFormState
@@ -19,6 +20,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+data class ClimaUiState(
+    val cargando: Boolean = true,
+    val temperatura: String = "--",
+    val humedad: String = "--",
+    val error: String? = null
+)
+
 @Suppress("SpellCheckingInspection")
 class GalponViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -28,9 +36,32 @@ class GalponViewModel(application: Application) : AndroidViewModel(application) 
     private val hapticHelper = HapticFeedbackHelper(application)
     private val notificacionHelper = NotificacionHelper(application)
 
+    private val _climaState = MutableStateFlow(ClimaUiState())
+    val climaState: StateFlow<ClimaUiState> = _climaState.asStateFlow()
+
     init {
         val dao = AppDatabase.getDatabase(application).galponDao()
         repository = GalponRepository(dao)
+        cargarClimaExterno()
+    }
+
+    fun cargarClimaExterno() {
+        viewModelScope.launch {
+            _climaState.value = _climaState.value.copy(cargando = true, error = null)
+            try {
+                val respuesta = RetrofitClimaClient.api.obtenerClimaActual()
+                _climaState.value = ClimaUiState(
+                    cargando = false,
+                    temperatura = "${respuesta.current.temperatura} °C",
+                    humedad = "${respuesta.current.humedad} %"
+                )
+            } catch (e: Exception) {
+                _climaState.value = ClimaUiState(
+                    cargando = false,
+                    error = "Sin conexión a Open-Meteo"
+                )
+            }
+        }
     }
 
     val todasLasMediciones: StateFlow<List<MedicionEntity>> = repository.todasLasMediciones

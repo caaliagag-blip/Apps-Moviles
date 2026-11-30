@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.alertatemprana.data.local.MedicionEntity
+import com.example.alertatemprana.ui.components.ClimaExternoCard
 import com.example.alertatemprana.viewmodel.GalponViewModel
 
 enum class RolUsuario {
@@ -40,6 +41,7 @@ fun HomeScreen(
     onNavigateToEvidencia: () -> Unit
 ) {
     val mediciones by viewModel.todasLasMediciones.collectAsState(initial = emptyList())
+    val climaState by viewModel.climaState.collectAsState()
     val ultimaMedicion = mediciones.firstOrNull()
 
     // Gestión de Roles y Diálogos
@@ -279,7 +281,15 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // TARJETA DE API EXTERNA (OPEN-METEO)
+            ClimaExternoCard(
+                estado = climaState,
+                onRecargar = { viewModel.cargarClimaExterno() }
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             if (rolActual == RolUsuario.SUPERVISOR || rolActual == RolUsuario.JEFE) {
                 Text(

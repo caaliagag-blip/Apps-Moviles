@@ -11,3 +11,4 @@ public class AlertaBackendApplication {
     }
 
 }
+//cd "C:\Users\hirzt\Desktop\a\Apps-Moviles\Alertatemprana\alerta-backend"; .\mvnw.cmd spring-boot:run

@@ -49,7 +49,7 @@ fun ClimaExternoCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Clima Exterior (Open-Meteo)",
+                    text = "Clima Exterior",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer

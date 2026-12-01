@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -38,7 +39,8 @@ enum class RolUsuario {
 fun HomeScreen(
     viewModel: GalponViewModel,
     onNavigateToForm: () -> Unit,
-    onNavigateToEvidencia: () -> Unit
+    onNavigateToEvidencia: () -> Unit,
+    onNavigateToBackend: () -> Unit = {}
 ) {
     val mediciones by viewModel.todasLasMediciones.collectAsState(initial = emptyList())
     val climaState by viewModel.climaState.collectAsState()
@@ -288,6 +290,23 @@ fun HomeScreen(
                 estado = climaState,
                 onRecargar = { viewModel.cargarClimaExterno() }
             )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // BOTÓN HACIA EL MICROSERVICIO SPRING BOOT (PUERTO 8081)
+            OutlinedButton(
+                onClick = onNavigateToBackend,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Cloud,
+                    contentDescription = "Servidor Spring Boot",
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Gestionar Servidor Spring Boot (CRUD)")
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.alertatemprana.ui.BackendMedicionesScreen
 import com.example.alertatemprana.ui.screen.EvidenciaScreen
 import com.example.alertatemprana.ui.screen.FormularioScreen
 import com.example.alertatemprana.ui.screen.HomeScreen
@@ -45,6 +46,9 @@ fun AppNavigation(
                 },
                 onNavigateToEvidencia = {
                     navController.navigate(Screen.Evidencia.route)
+                },
+                onNavigateToBackend = {
+                    navController.navigate(Screen.Backend.route)
                 }
             )
         }
@@ -59,6 +63,9 @@ fun AppNavigation(
                 mainViewModel = mainViewModel,
                 galponViewModel = galponViewModel
             )
+        }
+        composable(Screen.Backend.route) {
+            BackendMedicionesScreen(viewModel = galponViewModel)
         }
     }
 }

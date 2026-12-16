@@ -5,7 +5,10 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "mediciones_galpon")
 data class MedicionEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+
     val galponId: Int,
     val nombreGalpon: String,
     val temperatura: Double,

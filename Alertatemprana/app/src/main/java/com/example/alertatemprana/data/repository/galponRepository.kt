@@ -8,15 +8,22 @@ import kotlinx.coroutines.withContext
 
 class GalponRepository(private val galponDao: GalponDao) {
 
-    val todasLasMediciones: Flow<List<MedicionEntity>> = galponDao.getAllMediciones()
+    val todasLasMediciones: Flow<List<MedicionEntity>> =
+        galponDao.getAllMediciones()
 
-    suspend fun insertarMedicion(medicion: MedicionEntity): Long {
+    suspend fun insertarMedicion(
+        medicion: MedicionEntity
+    ): Long {
+
         return withContext(Dispatchers.IO) {
             galponDao.insertMedicion(medicion)
         }
     }
 
-    suspend fun eliminarMedicion(medicion: MedicionEntity) {
+    suspend fun eliminarMedicion(
+        medicion: MedicionEntity
+    ) {
+
         withContext(Dispatchers.IO) {
             galponDao.eliminarMedicion(medicion)
         }

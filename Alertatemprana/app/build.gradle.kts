@@ -1,10 +1,11 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
-// Forzar a Gradle a no subir la versión de emoji2 a API 34
+// Mantener compatibilidad con API 33
 configurations.all {
     resolutionStrategy {
         force("androidx.emoji2:emoji2:1.3.0")
@@ -14,16 +15,17 @@ configurations.all {
 
 android {
     namespace = "com.example.alertatemprana"
-    compileSdk = 33 // Android 13 (Tiramisu)
+    compileSdk = 33
 
     defaultConfig {
         applicationId = "com.example.alertatemprana"
-        minSdk = 33 // Tiramisu
-        targetSdk = 33 // Tiramisu
+        minSdk = 33
+        targetSdk = 33
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -32,6 +34,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -63,7 +66,7 @@ kotlin {
 
 dependencies {
 
-    // Forzar dependencias de emoji2 compatibles con API 33
+    // Compatibilidad con API 33
     implementation("androidx.emoji2:emoji2:1.3.0")
     implementation("androidx.emoji2:emoji2-views-helper:1.3.0")
 
@@ -72,7 +75,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
     implementation("androidx.activity:activity-compose:1.7.2")
 
-    // 2. Jetpack Compose & Material 3 (BOM Octubre 2023 - API 33)
+    // 2. Jetpack Compose y Material 3
     implementation(platform("androidx.compose:compose-bom:2023.10.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
@@ -105,7 +108,16 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
-    // 8. DataStore Preferences e Imágenes con Coil
+    // 8. DataStore Preferences e Imágenes
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     implementation("io.coil-kt:coil-compose:2.4.0")
+
+    // 9. Retrofit, Gson y OkHttp
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // 10. Pruebas Unitarias
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    testImplementation("io.mockk:mockk:1.13.7")
 }

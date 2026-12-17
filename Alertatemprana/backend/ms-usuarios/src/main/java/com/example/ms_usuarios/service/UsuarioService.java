@@ -29,7 +29,7 @@ public class UsuarioService {
         }
 
         usuario.setId(null);
-        usuario.setRol(RolUsuario.OPERARIO);
+        usuario.setRol(RolUsuario.ADMINISTRADOR);
         usuario.setPassword(encoder.encode(usuario.getPassword()));
 
         return usuarioRepository.save(usuario);

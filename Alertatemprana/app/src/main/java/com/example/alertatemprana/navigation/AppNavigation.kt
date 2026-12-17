@@ -1,3 +1,4 @@
+
 package com.example.alertatemprana.navigation
 
 import androidx.compose.foundation.layout.Box
@@ -18,6 +19,7 @@ import com.example.alertatemprana.ui.screen.FormularioScreen
 import com.example.alertatemprana.ui.screen.HomeScreen
 import com.example.alertatemprana.ui.screen.LoginScreen
 import com.example.alertatemprana.ui.screen.RegistroScreen
+import com.example.alertatemprana.ui.screen.PerfilScreen
 import com.example.alertatemprana.viewmodel.GalponViewModel
 import com.example.alertatemprana.viewmodel.MainViewModel
 import com.example.alertatemprana.viewmodel.UsuarioViewModel
@@ -29,61 +31,44 @@ fun AppNavigation(
     galponViewModel: GalponViewModel = viewModel(),
     usuarioViewModel: UsuarioViewModel = viewModel()
 ) {
-
-    val sesionActiva by usuarioViewModel.sesionActiva
-        .collectAsState(initial = null)
+    val sesionActiva by usuarioViewModel.sesionActiva.collectAsState(initial = null)
 
     if (sesionActiva == null) {
-
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             CircularProgressIndicator()
         }
-
     } else if (sesionActiva == true) {
-
         NavegacionPrincipal(
             mainViewModel = mainViewModel,
             galponViewModel = galponViewModel,
             usuarioViewModel = usuarioViewModel
         )
-
     } else {
-
-        NavegacionAutenticacion(
-            usuarioViewModel = usuarioViewModel
-        )
+        NavegacionAutenticacion(usuarioViewModel = usuarioViewModel)
     }
 }
 
 @Composable
-fun NavegacionAutenticacion(
-    usuarioViewModel: UsuarioViewModel
-) {
-
+fun NavegacionAutenticacion(usuarioViewModel: UsuarioViewModel) {
     val navController = rememberNavController()
 
     NavHost(
         navController = navController,
         startDestination = Screen.Login.route
     ) {
-
         composable(Screen.Login.route) {
-
             LoginScreen(
                 usuarioViewModel = usuarioViewModel,
                 onNavigateToRegistro = {
-                    navController.navigate(
-                        Screen.Registro.route
-                    )
+                    navController.navigate(Screen.Registro.route)
                 }
             )
         }
 
         composable(Screen.Registro.route) {
-
             RegistroScreen(
                 usuarioViewModel = usuarioViewModel,
                 onNavigateToLogin = {
@@ -100,23 +85,15 @@ fun NavegacionPrincipal(
     galponViewModel: GalponViewModel,
     usuarioViewModel: UsuarioViewModel
 ) {
-
     val navController = rememberNavController()
 
     LaunchedEffect(Unit) {
-
         mainViewModel.navigationEvents.collectLatest { event ->
-
             when (event) {
-
                 is NavigationEvent.NavigateTo -> {
-
                     navController.navigate(event.route.route) {
-
                         launchSingleTop = true
-
                         if (event.route.route == Screen.Home.route) {
-
                             popUpTo(Screen.Home.route) {
                                 inclusive = false
                             }
@@ -125,7 +102,6 @@ fun NavegacionPrincipal(
                 }
 
                 is NavigationEvent.PopBackStack -> {
-
                     navController.popBackStack()
                 }
             }
@@ -136,27 +112,23 @@ fun NavegacionPrincipal(
         navController = navController,
         startDestination = Screen.Home.route
     ) {
-
         composable(Screen.Home.route) {
-
             HomeScreen(
                 viewModel = galponViewModel,
                 usuarioViewModel = usuarioViewModel,
                 onNavigateToForm = {
-                    navController.navigate(
-                        Screen.Formulario.route
-                    )
+                    navController.navigate(Screen.Formulario.route)
                 },
                 onNavigateToEvidencia = {
-                    navController.navigate(
-                        Screen.Evidencia.route
-                    )
+                    navController.navigate(Screen.Evidencia.route)
+                },
+                onNavigateToPerfil = {
+                    navController.navigate(Screen.Perfil.route)
                 }
             )
         }
 
         composable(Screen.Formulario.route) {
-
             FormularioScreen(
                 mainViewModel = mainViewModel,
                 galponViewModel = galponViewModel
@@ -164,10 +136,18 @@ fun NavegacionPrincipal(
         }
 
         composable(Screen.Evidencia.route) {
-
             EvidenciaScreen(
                 mainViewModel = mainViewModel,
                 galponViewModel = galponViewModel
+            )
+        }
+
+        composable(Screen.Perfil.route) {
+            PerfilScreen(
+                usuarioViewModel = usuarioViewModel,
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
             )
         }
     }
